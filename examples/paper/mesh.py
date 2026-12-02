@@ -166,21 +166,24 @@ id_nodes = np.asarray(bdofs[markers["interface_d"]]) - 1
 ie_nodes = np.asarray(bdofs[markers["interface_e"]]) - 1
 if_nodes = np.asarray(bdofs[markers["interface_f"]]) - 1
 
-# Remove corner duplicates so Dirichlet nodes take precedence over Neumann boundaries
-top_nodes = np.setdiff1d(top_nodes, left_nodes)
-top_nodes = np.setdiff1d(top_nodes, right_nodes)
-bottom_nodes = np.setdiff1d(bottom_nodes, left_nodes)
-bottom_nodes = np.setdiff1d(bottom_nodes, right_nodes)
+# Remove corner duplicates so Dirichlet nodes take precedence over Neumann and interfaces
+dirichlet_boundaries = np.hstack((left_nodes, right_nodes))
+top_nodes = np.setdiff1d(top_nodes, dirichlet_boundaries)
+bottom_nodes = np.setdiff1d(bottom_nodes, dirichlet_boundaries)
+
+ia_nodes = np.setdiff1d(ia_nodes, dirichlet_boundaries)
+ib_nodes = np.setdiff1d(ib_nodes, dirichlet_boundaries)
+ic_nodes = np.setdiff1d(ic_nodes, dirichlet_boundaries)
+id_nodes = np.setdiff1d(id_nodes, dirichlet_boundaries)
+ie_nodes = np.setdiff1d(ie_nodes, dirichlet_boundaries)
+if_nodes = np.setdiff1d(if_nodes, dirichlet_boundaries)
+
+# Give internal interfaces precedence over outer Neumann boundaries at crest/base corners
+all_interfaces = np.hstack((ia_nodes, ib_nodes, ic_nodes, id_nodes, ie_nodes, if_nodes))
+top_nodes = np.setdiff1d(top_nodes, all_interfaces)
+bottom_nodes = np.setdiff1d(bottom_nodes, all_interfaces)
 
 outer_boundaries = np.hstack((left_nodes, right_nodes, bottom_nodes, top_nodes))
-
-# Strip outer boundary nodes from internal interfaces to ensure mutually exclusive sets
-ia_nodes = np.setdiff1d(ia_nodes, outer_boundaries)
-ib_nodes = np.setdiff1d(ib_nodes, outer_boundaries)
-ic_nodes = np.setdiff1d(ic_nodes, outer_boundaries)
-id_nodes = np.setdiff1d(id_nodes, outer_boundaries)
-ie_nodes = np.setdiff1d(ie_nodes, outer_boundaries)
-if_nodes = np.setdiff1d(if_nodes, outer_boundaries)
 
 all_boundaries = np.hstack((
     outer_boundaries,
