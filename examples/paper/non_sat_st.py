@@ -162,7 +162,7 @@ problem.interface("interface_a", k_rock_fn, k_found_fn, ia_nodes, None, iface_sr
 problem.interface("interface_b", k_rock_fn, k_found_fn, ib_nodes, None, iface_src_fn, None, rock_nodes, foundation_nodes)
 problem.interface("interface_c", k_clay_fn, k_rock_fn, ic_nodes, None, iface_src_fn, None, clay_nodes, rock_nodes)
 problem.interface("interface_d", k_clay_fn, k_found_fn, id_nodes, None, iface_src_fn, None, clay_nodes, foundation_nodes)
-problem.interface("interface_e", k_found_fn, k_clay_fn, ie_nodes, None, iface_src_fn, None, foundation_nodes, clay_nodes)
+problem.interface("interface_e", k_clay_fn, k_found_fn, ie_nodes, None, iface_src_fn, None, clay_nodes, foundation_nodes)
 problem.interface("interface_f", k_rock_fn, k_clay_fn, if_nodes, None, iface_src_fn, None, rock_nodes, clay_nodes)
 
 # Triple-junction multi-wedge angular flux intersections
@@ -306,7 +306,7 @@ interf_specs = [
     ("ib", k_rock, k_foundation, ib_nodes, rock_nodes, foundation_nodes),
     ("ic", k_clay, k_rock, ic_nodes, clay_nodes, rock_nodes),
     ("id", k_clay, k_foundation, id_nodes, clay_nodes, foundation_nodes),
-    ("ie", k_foundation, k_clay, ie_nodes, foundation_nodes, clay_nodes),
+    ("ie", k_clay, k_foundation, ie_nodes, clay_nodes, foundation_nodes),
     ("if", k_rock, k_clay, if_nodes, rock_nodes, clay_nodes),
 ]
 interf_map = {name: nodes for name, _, _, nodes, _, _ in interf_specs}

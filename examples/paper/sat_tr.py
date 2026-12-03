@@ -156,13 +156,13 @@ problem.neumann_boundary("bottom", k_foundation, bottom_nodes, h_neumann_zero)
 problem.neumann_boundary("top", k_rock, top_nodes, h_neumann_zero)
 
 # Assign internal material interfaces with continuous normal flux balance
-# Note: On interface_e and interface_f, outward normal_vecs point from
-# foundation/rock into clay, so m0 is foundation/rock and m1 is clay.
+# Note: On interface_e, outward normal_vecs point from clay into foundation;
+# on interface_f, they point from rock into clay.
 problem.interface("interface_a", k_rock, k_foundation, ia_nodes, None, h_interface_source, None, rock_nodes, foundation_nodes)
 problem.interface("interface_b", k_rock, k_foundation, ib_nodes, None, h_interface_source, None, rock_nodes, foundation_nodes)
 problem.interface("interface_c", k_clay, k_rock, ic_nodes, None, h_interface_source, None, clay_nodes, rock_nodes)
 problem.interface("interface_d", k_clay, k_foundation, id_nodes, None, h_interface_source, None, clay_nodes, foundation_nodes)
-problem.interface("interface_e", k_foundation, k_clay, ie_nodes, None, h_interface_source, None, foundation_nodes, clay_nodes)
+problem.interface("interface_e", k_clay, k_foundation, ie_nodes, None, h_interface_source, None, clay_nodes, foundation_nodes)
 problem.interface("interface_f", k_rock, k_clay, if_nodes, None, h_interface_source, None, rock_nodes, clay_nodes)
 
 # Assign triple-junction multi-wedge angular flux intersections
