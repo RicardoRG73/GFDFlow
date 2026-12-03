@@ -69,7 +69,6 @@ import scipy.sparse as sp
 from scipy.sparse.linalg import spsolve
 
 from GFDFlow.GFDM import GFDMI_2D_problem
-from GFDFlow.utils import build_ghost_op, outward_wedge_normal
 from GFDFlow.visualization import plot_phreatic_surface
 
 plt.style.use(["seaborn-v0_8-paper"])
@@ -242,6 +241,54 @@ tol_head = 1e-6                 # Relative L_inf head increment tolerance
 tol_residual = 1e-9             # Unlagged nonlinear residual tolerance
 max_iter = 100                  # Maximum Picard iterations
 initial_omega = 0.8             # Initial under-relaxation factor
+
+
+def build_ghost_op(
+    center: int,
+    support: np.ndarray,
+    normal: np.ndarray,
+    k_sat: float,
+    coords: np.ndarray,
+    flux_scaled: bool,
+) -> dict:
+    """Precompute 2nd-order augmented and 1st-order linear star pseudo-inverses."""
+    dx = coords[support, 0] - coords[center, 0]
+    dy = coords[support, 1] - coords[center, 1]
+    dists = np.hypot(dx, dy)
+    nonzero = dists > 1e-12
+    mean_h = float(np.mean(dists[nonzero])) if np.any(nonzero) else 0.5
+
+    gx, gy = normal * mean_h
+    aug_dx = np.insert(dx, 0, gx)
+    aug_dy = np.insert(dy, 0, gy)
+
+    m_aug = np.vstack((np.ones_like(aug_dx), aug_dx, aug_dy, aug_dx ** 2, aug_dx * aug_dy, aug_dy ** 2))
+    m_lin = np.vstack((np.ones_like(dx), dx, dy))
+    mp_aug = np.linalg.pinv(m_aug)
+    return {
+        "center": int(center),
+        "support": support,
+        "normal": normal,
+        "k_sat": k_sat,
+        "mp_aug": mp_aug,
+        "mp_lin": np.linalg.pinv(m_lin),
+        "g_lap": 2.0 * (mp_aug[:, 3] + mp_aug[:, 5]),
+        "gn_unit": mp_aug[:, 1] * normal[0] + mp_aug[:, 2] * normal[1],
+        "flux_scaled": flux_scaled,
+    }
+
+
+def outward_wedge_normal(
+    center: int,
+    support: np.ndarray,
+    coords: np.ndarray,
+) -> np.ndarray:
+    """Compute unit outward bisector normal pointing away from a material wedge."""
+    vecs = coords[support] - coords[center]
+    norms = np.linalg.norm(vecs, axis=1)
+    unit_vecs = vecs[norms > 1e-10] / norms[norms > 1e-10, None]
+    outward = -np.mean(unit_vecs, axis=0)
+    return outward / np.linalg.norm(outward)
 
 
 ghost_ops = []
