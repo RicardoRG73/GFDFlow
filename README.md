@@ -1,6 +1,10 @@
-# GFDFlow: Generalized Finite Difference Method library for transport phenomena problems in multilayer materials
-
 <div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="02-DOCS/assets/gfdflow-logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="02-DOCS/assets/gfdflow-logo.svg">
+  <img alt="GFDFlow: Generalized Finite Difference Method library for transport phenomena problems in multilayer materials" src="02-DOCS/assets/gfdflow-logo.svg" width="348">
+</picture>
 
 [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/downloads/) [![NumPy](https://img.shields.io/badge/NumPy-1.20+-blue.svg)](https://numpy.org/) [![SciPy](https://img.shields.io/badge/SciPy-1.7+-green.svg)](https://scipy.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -27,6 +31,9 @@ pip install -e .
 ```text
 GFDFlow/
 ├── 02-DOCS/
+│   ├── assets/          # Brand and README visual assets
+│   │   ├── gfdflow-logo.svg
+│   │   └── gfdflow-logo-dark.svg
 │   └── wiki/            # Documentation and Knowledge Base
 │       ├── theory.md        # Mathematical foundations of GFDM
 │       ├── api_reference.md # Technical API documentation

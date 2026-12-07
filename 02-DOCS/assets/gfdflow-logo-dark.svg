@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 104" width="348" height="104" role="img" aria-label="GFDFlow">
+  <title>GFDFlow Logo (Dark)</title>
+  <defs>
+    <clipPath id="domain-clip">
+      <rect x="12" y="10" width="84" height="84" rx="18"/>
+    </clipPath>
+    <linearGradient id="flow-grad" x1="12" y1="52" x2="96" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Computational Domain Emblem -->
+  <g clip-path="url(#domain-clip)">
+    <!-- Multilayer Material Strata -->
+    <path d="M 12 10 L 54 10 C 44 36, 64 68, 54 94 L 12 94 Z" fill="#3B82F6" fill-opacity="0.12"/>
+    <path d="M 54 10 L 96 10 L 96 94 L 54 94 C 64 68, 44 36, 54 10 Z" fill="#2DD4BF" fill-opacity="0.14"/>
+
+    <!-- Material Interface Boundary -->
+    <path d="M 54 10 C 44 36, 64 68, 54 94" fill="none" stroke="#94A3B8" stroke-width="1.35" stroke-dasharray="3.5 3" stroke-opacity="0.55"/>
+
+    <!-- Transport Streamlines Refracting Across the Interface -->
+    <g stroke="url(#flow-grad)" fill="none" stroke-linecap="round">
+      <path d="M 12 31 C 28 31, 40 28, 51 28 C 64 28, 78 35, 96 36" stroke-width="1.5" stroke-opacity="0.35"/>
+      <path d="M 12 56 C 28 56, 40 53, 54 52 C 68 51, 80 46, 96 45" stroke-width="2.2" stroke-opacity="0.75"/>
+      <path d="M 12 76 C 30 76, 44 74, 57 73 C 70 72, 82 68, 96 67" stroke-width="1.5" stroke-opacity="0.35"/>
+    </g>
+
+    <!-- GFDM Local Star (Stencil) Centered at (54, 52) -->
+    <g stroke="#CBD5E1" stroke-width="1.5" stroke-opacity="0.5" stroke-linecap="round">
+      <line x1="54" y1="52" x2="31" y2="31"/>
+      <line x1="54" y1="52" x2="75" y2="28"/>
+      <line x1="54" y1="52" x2="26" y2="61"/>
+      <line x1="54" y1="52" x2="79" y2="57"/>
+      <line x1="54" y1="52" x2="46" y2="77"/>
+    </g>
+
+    <!-- Support Nodes -->
+    <circle cx="31" cy="31" r="3.8" fill="#60A5FA"/>
+    <circle cx="26" cy="61" r="3.8" fill="#60A5FA"/>
+    <circle cx="75" cy="28" r="3.8" fill="#2DD4BF"/>
+    <circle cx="79" cy="57" r="3.8" fill="#2DD4BF"/>
+    <circle cx="46" cy="77" r="3.8" fill="#38BDF8"/>
+
+    <!-- Central Node p0 -->
+    <circle cx="54" cy="52" r="6.2" fill="#F8FAFC"/>
+    <circle cx="54" cy="52" r="2.3" fill="#0F172A"/>
+  </g>
+
+  <!-- Domain Frame Border -->
+  <rect x="12" y="10" width="84" height="84" rx="18" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+  <!-- Wordmark -->
+  <text x="116" y="68" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="48" letter-spacing="-1.0">
+    <tspan font-weight="700" fill="#F8FAFC">GFD</tspan><tspan font-weight="400" fill="#2DD4BF">Flow</tspan>
+  </text>
+</svg>
