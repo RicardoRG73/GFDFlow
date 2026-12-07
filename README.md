@@ -6,7 +6,7 @@
   <img alt="GFDFlow: Generalized Finite Difference Method library for transport phenomena problems in multilayer materials" src="02-DOCS/assets/gfdflow-logo.svg" width="348">
 </picture>
 
-[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/downloads/) [![NumPy](https://img.shields.io/badge/NumPy-1.20+-blue.svg)](https://numpy.org/) [![SciPy](https://img.shields.io/badge/SciPy-1.7+-green.svg)](https://scipy.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/downloads/) [![NumPy](https://img.shields.io/badge/NumPy-1.20+-blue.svg)](https://numpy.org/) [![SciPy](https://img.shields.io/badge/SciPy-1.7+-green.svg)](https://scipy.org/) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 **Advanced library for modeling and solving 2D PDEs using the Generalized Finite Difference Method (GFDM).**
 
@@ -103,3 +103,9 @@ problem = GFDMI_2D_problem(coords, triangles, normal_vectors, L, source)
 K, F = problem.discretization_K_F(continuous=True)
 U = spla.spsolve(K, F)
 ```
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2026 Dr. Ricardo Román-Gutiérrez, Dr. Francisco Domínguez-Mota, Dr. Carlos Chávez-Negrete, Dr. Gerardo Tinoco-Guerrero, Gerardo Tinoco-Ruiz — Universidad Michoacana de San Nicolás de Hidalgo (UMSNH).
